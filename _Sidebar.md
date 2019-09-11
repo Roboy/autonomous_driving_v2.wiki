@@ -5,7 +5,6 @@
     * [IMU](./Hardware%3A-IMU)
     * [Steering Angle Sensor](./Hardware%3A-Steering)
     * [Myo Muscles](./Hardware%3A-MyoMuscles)
-    * [Calibration](./Hardware%3A-Calibration)
   * [Cartographer](./Cartographer)
     * [I: Prerequisites](./Cartographer%3A-I_Prerequisites)
     * [II: Recording Data](./Cartographer%3A-II_Recording_Data)
