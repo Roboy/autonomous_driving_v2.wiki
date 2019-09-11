@@ -1,0 +1,53 @@
+# Demo Day September 7th, 2019
+
+## Preparation
+
+### Leia
+Build the dockers as stated [here](https://github.com/Roboy/autonomous_driving_v2/blob/master/README.md)
+
+
+### Hardware
+
+1. Connect to the FPGA that controls myo-muscles for steering
+
+2. Configure ROS to run with roscore on Leia
+
+3. Start roboy plexus
+
+### Map
+Have a map of your environment in the `.pbstream` file format.
+
+### Bike
+Position bike physically somewhere on the map. Fastest localization convergence will be achieved by positioning the bike close to the starting position of the map recording run.
+
+
+## Demo
+
+ToDo: Update according to HowTo Pages in Confluence
+
+1. Launch roscore
+```
+roscore
+```
+### Localization 
+
+
+### Navigation
+
+
+## What it should look like
+(The GIFs might take some time to load.)
+ToDo: Enter GIFs
+
+
+## Troubleshooting
+I ran all the scripts, but the bike is not moving. What should I do? 
+
+* Check if the rickshaw is localized properly on the map. If not, try manually moving the rickshaw forward a few meters meters until it does.
+* Try setting navigation goal in RVIZ and check wheter a global plan to the goal is created (red curve).
+* Check if navigation software is working by listening to `rostopic echo /cmd_vel`. 
+* Check that control commands for the hardware are being issued: `rostopic echo /roboy/control/GPIO` for rickshaw motor and `rostopic echo /roboy/middleware/MotorCommand` for the steering. 
+* If control commands are being published, I have bad news for you: the problem is most probably in the hardware. 
+* Check yellow LED on the motorboards is running. If not, restart the motorboards
+
+If you've done all the steps and the bike is still not moving, grab someone from the hardware team and ask them to check the hardware. 
