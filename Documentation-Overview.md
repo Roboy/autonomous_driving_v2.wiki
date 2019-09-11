@@ -1,0 +1,174 @@
+# Introduction
+Teaching Roboy to autonomously drive the Roboy ice cream rickshaw is the next step in mobility for the cutest robot in town. The Autonomous Driving Team has upgraded the AD SW-stack from 2D-Lidar to 3D-Lidar in order to SLAM their way around the campus of Technical University of Munich countless times allowing the finest global and local planning algorithms to guide Roboy on his smooth and well-PID-controlled path to his destination. 
+
+If you want to be able to follow Roboy on his bike trip this article should give you an overview of the nuts and bolts. Feel free to dig deeper and gain a better understanding by following the links provided in this article. You should find everything from here. Everything related to the software can be found in the [Github repository](https://github.com/Roboy/autonomous_driving_v2). The README gives you instructions on how to install, and run the software required for the autonomous ride.
+
+
+# Who is this article for?
+It is written for:
+
+* future and present Roboyans
+* anyone interested in robotics or autonomous driving
+* adventurous ROS programmers
+* in general tech savvy people
+* you, thinking about building a humanoid soft robot that autonomously drives a rickshaw to [serve ice cream](https://roboy.org/#roadmap)
+
+to get a quick understanding about the project without the need for a deep-dive.
+
+The goal of this article is that the reader understands within 5-10 minutes what this project is about and comprehends what the components of the system are and what they do. It does not require previous knowledge about autonomous driving technology. Since the Roboy project is based on ROS it is helpful to have some experience if you want to deep dive into the features but not required to understand this article. If you want to learn about ROS the official documentation is a great place to start.
+
+
+**Quick note to all non-Roboyans:**
+
+All of this work was done from May 2019 until September 2019 by students at Technical University of Munich as part of the [Roboy project](https://roboy.org/). Check out the "Team" paragraph at the bottom of the page and feel free to contact us. While we try to make everything accessible that is required for the project you might come across a link to a very specific article that is not accessible for people outside of the Roboy Project. If you feel the need that this information is important for your understanding please contact us.
+
+# Our Vision
+As part of the Roboy project the team created a vision video at the beginning of the semester to outline the goal of the semester:
+
+[![Vision Video]](https://www.youtube.com/watch?v=XDNRpFA7X3A "Vision Video")
+
+
+The vision of this project was simple: We want to enable Roboy to autonomously drive his ice cream rickshaw on the campus Garching of TU Munich.
+
+Therefore we partnered with the Pimp my Cone team that is mainly responsible for building the Roboy Bike, attaching the required sensors and electronics and supported us with all the hardware problems. They also equipped the Roboy Bike with a "ghost mode" allowing the bike to operate without Roboy by steering with the same MyoMuscle units that are also in use by Roboy and accelerating with the motor that is built into the bike.
+
+# Semester Results
+What we achieved:
+* mounted and integrated 3D lidar
+* created a map and localized on the map with SLAM (by using and tuning Google Cartographer) 
+* wrote a custom global planner customized for rickshaw dynamics
+* used local planner to navigate around obstacles
+* tuned a PID controller to steer the bike
+* dockerized the whole SW stack
+* driving tests in an indoor and outdoor environment where the Roboy Bike autonomously moved to the navigation goal set in ROS
+
+What could be done for Autonomous Driving 3.0 next semester:
+* use 3D camera to detect road information (curbs, lines etc.), obstacles and pedestrians
+* implement a multi dimensional occupancy grid map to signify preferred paths (prefer sidewalk over street) and adapt planner to this preference 
+
+## Roboy Finals Video
+At the end of the semester a final video was shot showing the features of the autonomous Roboy Bike:
+
+[![Final Video](http://img.youtube.com/vi/KdW6pN4xFSY/0.jpg)](http://link-to-be-entered-once-video-is-uploaded "Final Video")
+
+
+# Hardware and Sensor Overview
+
+In order to understand the core of our work, i.e. the software, one needs to first get an understanding of the hardware, sensors and what data they provide. This section should give all the necessary information for that.
+
+## Lidar: Livox 100
+
+ToDo:Insert correct image!
+<img align="left" src="https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/overview/sick_lidar.png" width="250">
+
+The most important sensor for this project is the [Livox 100 3D-Lidar](https://www.livoxtech.com/mid-40-and-mid-100). 
+
+The sensor gives us 3D PointCloud information (PointCloud2 ROS messages) which allows us to detect moving or non-moving objects @ ?? Hz in an ??° angle with a maximum range of ?? m. It is mounted in the front of the bike at around 1 m above ground level. 
+
+We use it mainly for SLAM, i.e. the bike creates a 3D map of the environment where it is driving and it localizes itself on that map (more info about that in section "Software"). A down-projected 2D map is used for planning.
+Additionally, the ROS local planner can take the point cloud data as an input for obstacle avoidance, i.e. deviating from the global path to navigate around an obstacle or pedestrian that is in the way. 
+
+Details about SLAM and other software applications can be found in the following section "Software".
+
+
+
+## IMU: SBG Ellipse2-A
+<img align="left" src="https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/overview/imu.png" width="250">
+
+To augment our Lidar recordings, we are also using a SBG Ellipse2-A Inertia Measurement Unit. 
+
+Ellipse2-A is a cost-effective high performance Attitude and Heading Reference System (AHRS). Factory calibrated from -40 to 85°C, this robust inertial motion sensor provides Roll, Pitch, Heading, and Heave data. The accuracies are 0.1° Roll and Pitch over 360° and 1° Heading (Internal Magnetometers).
+
+Due to the setting of our environment and robot, we encounter situations where the Lidar is oriented in a way which makes it more or less blind. This leads to the SLAM algorithm wandering off in some random direction. We use the IMU to add additional information about our robot's dynamics and improve our Mapping.
+
+For more information about the IMU itself, see [SBG System's website](https://www.sbg-systems.com/products/ellipse-2-series/). Details about SLAM and other software applications can be found in the following section "Software".
+
+
+
+
+## Steering angle sensor
+
+<img align="left" src="https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/overview/angle_sensor.jpg" width="250">
+
+To measure the current steering angle a Hall-effect sensor is needed.
+
+For this, our cooperating Team Bike To Rickshaw installed a Hall-effect sensor on the bike. By measuring the magnetic field this sensor picks up the change in angle towards the neutral position. The angle is then published to the ROS network.
+
+In order to achieve accurate steering by implementing a steering controller (see Software Overview section) a steering angle sensor is needed to get the current angle. 
+
+
+## Myo-muscles for steering
+
+<img align="left" src="https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/overview/myo-muscle.png" width="250">
+
+
+To keep it very simple, the consist out of a winch motor that can pull a string. This mimics the way human muscles contract and by using two muscles working in opposite directions (antagonist muscles, compare biceps and triceps) back-and-forth movement is possible.
+
+By placing one Myo-muscles on each side the Roboy Bike can steer itself without the help of Roboy. Together with the angle sensor and the PID steering controller ghost mode steering (steering without the help of Roboy) can be achieved.
+
+
+
+
+
+# Software Overview
+Now to the core of the project: the Software. This section should give you a good overview of the different software modules. For details, please follow the provided links to other articles.
+
+For instructions on how to install and run the code, start with the README of our repository: the [repository](https://github.com/Roboy/autonomous_driving_v2).
+
+
+## Localization and Mapping: Lidar SLAM with Google cartographer
+
+<img align="left" src="https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/overview/cartographer.png" width="250">
+
+The first steps in our software is to create a map and localize the bike on that map by using the [SLAM](https://en.wikipedia.org/wiki/Simultaneous_localization_and_mapping) tool [Google Cartographer](https://github.com/googlecartographer/cartographer).
+
+To enable autonomous driving Roboy needs to get an understanding of his environment, i.e. the static and dynamic objects around him. This starts with building a map that describes your static environment. Roboy then uses it to localize himself and other moving objects (pedestrians, cars) on the map and plan the path to his desired destination accordingly. We use the laserscan data from the lidar sensor to record data while we are driving around to build a map. Once the whole map of an area is built Roboy can then at a later stage compare the current laserscan to the previously built map to figure out at which position he currently is. The combination of building a map and localizing yourself on the map is called SLAM (Simultaneous Localization And Mapping).
+
+We use the [ROS implementation](https://github.com/googlecartographer/cartographer_ros) of Google Cartographer for that. For general information about the tool check out the [Cartographer ROS Read the Docs site](https://google-cartographer-ros.readthedocs.io/en/latest/).
+
+
+
+
+## Path planning
+
+With the map constructed by SLAM as a basis Roboy can plan its path on it. In general, path planning is divided into global and local planning. In a nut shell, this means that the global plan finds the ideal path on a static map. When Roboy then actually drives on the path it constantly monitors moving objects (pedestrians, cars, etc.) and adapts the global plan if needed. This is called the local plan.
+
+The ROS navigation stack provides an all-in-one solution to solve both of these problems. However, the ROS global planner does not consider some restrictions (e.g. that the bike can not turn in place and therefore we can't plan a u-turn. This is why our code has a custom global planner but still uses the local planner from the ROS navigation stack.
+
+
+
+### Global planning
+
+Global planning finds the ideal path on a static map that was generated by the SLAM in the previous steps, i.e. this planning step does not consider dynamic obstacles such as pedestrians.
+
+However, the global planner of the [ROS navigation stack](http://wiki.ros.org/navigation) was not applicable for our case because it assumes that the bike can turn in place which is not possible. Instead the custom implementation [quadtree_planner](https://github.com/Roboy/autonomous_driving_v2/tree/devel_planning/quadtree_planner) was made that considers the fact that the bike has a minimum turning radius.
+
+
+
+### Local planning
+
+<img align="left" src="https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/overview/local_planner_4_3.gif" width="250">
+
+Local planning allows obstacle avoidance (e.g. driving around pedestrians) by considering dynamic obstacles such that the global path is adapted to the local path.
+
+Here we use the local planner provided by the ROS navigation stack. It subscribes to the raw point cloud data provided by the lidar and plans a path around an obstacle in case it is picked up by the lidar.
+
+For more information read the article about the [ROS navigation stack](http://wiki.ros.org/navigation) in general or the [base_local_planner](http://wiki.ros.org/base_local_planner?distro=melodic). 
+
+
+
+
+## Dockerization
+
+<img align="left" src="https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/overview/docker.png" width="250">
+
+As we experienced a lot of problems building certain ROS nodes on different system we created four Docker containers that virtualize and reliably build the whole SW stack.
+
+In doing this we do not add any new features to the project but we want to make the building process more convenient by removing time consuming dependency fixing. Also we configured the Docker containers in a way that ROS messages can be shared between the host and the Docker containers.
+
+If you are not familiar with Docker that [Docker docs](https://docs.docker.com/) are a great way to start. For instructions on how to get the Docker containers in our project running we created a separate README in the baser branch [folder](https://github.com/Roboy/autonomous_driving_v2/tree/master) of our repository.
+
+# The team 
+ToDo: Insert Picture!
+
+[Lennart Haller](https://github.com/lennarthaller) (Tech Lead), [Julian Kunze](https://github.com/JulianKu), [Dominik Muhle](https://github.com/DominikMuhle), [Maximilian Kempa](https://github.com/MaxKempa)
