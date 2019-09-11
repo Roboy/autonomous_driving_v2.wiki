@@ -18,6 +18,7 @@ Above, our resulting architecture is shown. We will give more details in the acc
 - devel_slam
 - devel_planning
 - devel_control
+
 containing the catkin workspaces src folders to build the corresponding docker containers.
 
 # What we accomplished
