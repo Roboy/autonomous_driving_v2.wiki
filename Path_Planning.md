@@ -16,7 +16,7 @@ However, the global planner of the [ROS navigation stack](http://wiki.ros.org/na
 
 ### Quadtree Planner
 
-ToDo: Insert picture
+![Path Planning Overview](https://github.com/Roboy/autonomous_driving_v2/blob/wiki-material/wiki-material/PathPlanningOverview.png)
 
 
 The path planning process is divided into two sub-stages:
