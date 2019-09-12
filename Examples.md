@@ -6,13 +6,10 @@
 Build the dockers as stated [here](https://github.com/Roboy/autonomous_driving_v2/blob/master/README.md)
 
 
-### Hardware
+### Hardware Setup
+As a Roboyan you can find the HW setup described here:
+https://devanthro.atlassian.net/wiki/spaces/SS19/pages/526549007/HOW+TO+Test+steering+with+the+ad-control+docker
 
-1. Connect to the FPGA that controls myo-muscles for steering
-
-2. Configure ROS to run with roscore on Leia
-
-3. Start roboy plexus
 
 ### Map
 Have a map of your environment in the `.pbstream` file format.
@@ -23,17 +20,20 @@ Position bike physically somewhere on the map. Fastest localization convergence 
 
 ## Demo
 
-ToDo: Update according to HowTo Pages in Confluence
+### Software Setup
 
-1. Launch roscore
-```
-roscore
-```
-### Localization 
+#### Control
+As a Roboyan you can find the description here:
+https://devanthro.atlassian.net/wiki/spaces/SS19/pages/526549007/HOW+TO+Test+steering+with+the+ad-control+docker
 
 
-### Navigation
+#### Localization 
+As a Roboyan you can find the description here:
+https://devanthro.atlassian.net/wiki/spaces/SS19/pages/528777217/HOW+TO+Localization
 
+#### Navigation (Path Planning)
+As a Roboyan you can find the description here:
+https://devanthro.atlassian.net/wiki/spaces/SS19/pages/531267585/HOW+TO+Path+Planning
 
 ## What it should look like
 (The GIFs might take some time to load.)
