@@ -13,4 +13,3 @@
   * [Path Planning](./Path_Planning)
   * [Control](./Control)
   * [Examples](./Examples)
-  * [Lessons Learned](./LessonsLearned)
