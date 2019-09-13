@@ -26,4 +26,4 @@ See our [examples page](https://github.com/Roboy/autonomous_driving_v2/wiki/Exam
 
 ![Autonomous](https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/autonomous_roboy_v2.gif)
 
-[![Roboy Logo](https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/roboy-logo.png)](https://to-enter-youtube-linke-once-video-is-online)
+[![Roboy Logo](https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/roboy-logo.png)](https://www.youtube.com/watch?v=2fRTRsJg-EY&list=PL5VpohfE5RnEzUAK9cNsspMwvD0zZquJI)
