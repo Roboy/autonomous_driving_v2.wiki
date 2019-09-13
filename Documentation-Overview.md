@@ -50,7 +50,7 @@ What could be done for Autonomous Driving 3.0 next semester:
 ## Roboy Finals Video
 At the end of the semester a final video was shot showing the features of the autonomous Roboy Bike:
 
-[![Final Video](http://img.youtube.com/vi/image-to-be-entered-once-video-is-uploaded)](http://link-to-be-entered-once-video-is-uploaded "Final Video")
+[Final Video](https://www.youtube.com/watch?v=2fRTRsJg-EY&list=PL5VpohfE5RnEzUAK9cNsspMwvD0zZquJI)
 
 
 # Hardware and Sensor Overview
