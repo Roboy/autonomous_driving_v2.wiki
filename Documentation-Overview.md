@@ -40,7 +40,7 @@ What we achieved:
 * used local planner to navigate around obstacles
 * tuned a PID controller to steer the bike
 * dockerized the whole SW stack
-* driving tests in an indoor and outdoor environment where the Roboy Bike autonomously moved to the navigation goal set in ROS
+* driving tests in an indoor and outdoor environment where the Roboy Bike autonomously moved to the navigation goal set in Rviz
 * implementation of an interface to the Luigi team (possibility to set a goal location via a ROS service)
 
 What could be done for Autonomous Driving 3.0 next semester:
