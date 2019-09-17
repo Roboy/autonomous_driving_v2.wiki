@@ -13,7 +13,7 @@ If you want to find out about the work that was done in this project without the
 Above, our resulting architecture is shown. We will give more details in the corresponding WIKI pages. For now, just work your way down the sidebar on the right. 
 
 # Repository Structure
-[Roboy/autonomous_driving_v2](https://github.com/Roboy/autonomous_driving_v2) is our main repository. It contains a master branch containing our docker files. Each docker file can be used to build a container that incorporates a different aspect of the system. The repository, furthermore, has more four branches (one branch for each submodule):
+[Roboy/autonomous_driving_v2](https://github.com/Roboy/autonomous_driving_v2) is our main repository. It consists of a master branch containing our docker files. Each docker file can be used to build a container that incorporates a different aspect of the system. The repository, furthermore, has four branches (one branch for each submodule):
 - devel_sensors
 - devel_slam
 - devel_planning
