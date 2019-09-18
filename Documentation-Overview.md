@@ -77,7 +77,7 @@ To augment our Lidar recordings, we are additionally using a SBG Ellipse2-A Ine
 
 Ellipse2-A is a cost-effective high performance Attitude Heading Reference System (AHRS). Factory calibrated from -40 to 85°C, this robust inertial motion sensor provides Roll, Pitch, Heading, and Heave data. The accuracies are 0.1° Roll and Pitch over 360° and 1° Heading (Internal Magnetometers).
 
-The IMU mainly enables the SLAM algorithm to align Lidar recordings with the direction of gravity defining the z-direction.
+The IMU mainly enables the SLAM algorithm to align Lidar recordings with the direction of gravity defining the z-direction and provides an additional source of information for matching the Lidar scans.
 
 For more information about the IMU itself, see [SBG System's website](https://www.sbg-systems.com/products/ellipse-2-series/). Details about SLAM and other software applications can be found in the following section "Software".
 
@@ -88,11 +88,9 @@ For more information about the IMU itself, see [SBG System's website](https://ww
 
 <img align="left" src="images/overview/angle_sensor.jpg" alt="angle sensor" width="250">
 
-To measure the current steering angle a Hall-effect sensor is needed.
+An angle sensor is needed to retrieve the current steering angle of the bike that is then used to perform accurate steering deploying a closed-loop PID controller (see Software Overview section). 
 
-For this, our cooperating Team Bike To Rickshaw installed a Hall-effect sensor on the bike. By measuring the magnetic field this sensor picks up the change in angle towards the neutral position. The angle is then published to the ROS network.
-
-In order to achieve accurate steering by implementing a steering controller (see Software Overview section) a steering angle sensor is needed to get the current angle. 
+For this task of measuring the angle, the "Pimp My Cone" (former "Bike To Rickshaw") team supported us by mounting a Hall-effect sensor on top of the axis of rotation. By measuring the magnetic field, this sensor picks up the change in angle towards the neutral position. The angle value is then published via an FPGA to the ROS network.
 
 
 ## Myo-muscles for steering
@@ -100,9 +98,9 @@ In order to achieve accurate steering by implementing a steering controller (see
 <img align="left" src="images/overview/myo-muscle.png" alt="myo muscle unit" width="250">
 
 
-To keep it very simple, the consist out of a winch motor that can pull a string. This mimics the way human muscles contract and by using two muscles working in opposite directions (antagonist muscles, compare biceps and triceps) back-and-forth movement is possible.
+To keep it very simple, a myo-muscle consists of a winch motor that can pull a string. This mimics the way human muscles contract and by using two muscles working in opposite directions (antagonist muscles, compare biceps and triceps) back-and-forth movement is possible.
 
-By placing one Myo-muscles on each side the Roboy Bike can steer itself without the help of Roboy. Together with the angle sensor and the PID steering controller ghost mode steering (steering without the help of Roboy) can be achieved.
+By placing one myo-muscle unit on each side, the bike can steer itself without the help of Roboy. Together with the angle sensor and the PID steering controller, ghost mode steering (steering without the help of Roboy) can be achieved.
 
 
 
@@ -111,25 +109,27 @@ By placing one Myo-muscles on each side the Roboy Bike can steer itself without 
 # Software Overview
 Now to the core of the project: the Software. This section should give you a good overview of the different software modules. For details, please follow the provided links to other articles.
 
-For instructions on how to install and run the code, start with the README of our repository: the [repository](https://github.com/Roboy/autonomous_driving_v2).
+For instructions on how to install and run the code, start with the README of our [repository](https://github.com/Roboy/autonomous_driving_v2).
 
 
-## Localization and Mapping: Lidar SLAM with Google cartographer
+## Localization and Mapping: Lidar SLAM with Google Cartographer
 
 <img align="left" src="images/overview/cartographer.png" alt="Logo Google Cartographer" width="250">
 
-The first steps in our software is to create a map and localize the bike on that map by using the [SLAM](https://en.wikipedia.org/wiki/Simultaneous_localization_and_mapping) tool [Google Cartographer](https://github.com/googlecartographer/cartographer).
+The first step in our software is to create a map and localize the bike on that map by using the [SLAM](https://en.wikipedia.org/wiki/Simultaneous_localization_and_mapping) system [Google Cartographer](https://github.com/googlecartographer/cartographer).
 
-To enable autonomous driving Roboy needs to get an understanding of his environment, i.e. the static and dynamic objects around him. This starts with building a map that describes your static environment. Roboy then uses it to localize himself and other moving objects (pedestrians, cars) on the map and plan the path to his desired destination accordingly. We use the Pointcloud2 data from the lidar sensor to record data while we are driving around to build a map. Once the whole map of an area is built Roboy can then at a later stage compare the current Pointcloud2 to the previously built map to figure out at which position he currently is. The combination of building a map and localizing yourself on the map is called SLAM (Simultaneous Localization And Mapping).
+To enable autonomous driving, Roboy needs to get an understanding of its surroundings, i.e. the static and dynamic objects around it. By constructing a 3D map out of the Lidar data, Roboy gets a representation of its static environment. This map can then be used to localize Roboy and other moving objects (pedestrians, cars) in this environment and plan the path to the desired destination accordingly. 
 
-We use the [ROS implementation](https://github.com/googlecartographer/cartographer_ros) of Google Cartographer for that. For general information about the tool check out the [Cartographer ROS Read the Docs site](https://google-cartographer-ros.readthedocs.io/en/latest/).
+We use the PointCloud2 data from the Lidar sensor and Imu data (linear acceleration and angular velocity) from the IMU to record data while we are driving around to build a map. Once the whole map of an area is built, Roboy can, at a later stage compare, the current PointCloud2 information to the previously built map to figure out at which position it currently is. The contemporaneous combination of building a map and localizing yourself on the map is called SLAM (Simultaneous Localization And Mapping).
+
+We use the [ROS implementation](https://github.com/googlecartographer/cartographer_ros) of Google Cartographer for that as it provides the necessary tools for combining Lidar and IMU data for 3D applications. For general information about the tool check out the [Cartographer ROS Read the Docs site](https://google-cartographer-ros.readthedocs.io/en/latest/).
 
 
 
 
 ## Path planning
 
-With the map constructed by SLAM as a basis Roboy can plan its path on it. In general, path planning is divided into global and local planning. In a nut shell, this means that the global plan finds the ideal path on a static map. When Roboy then actually drives on the path it constantly monitors moving objects (pedestrians, cars, etc.) and adapts the global plan if needed. This is called the local plan.
+With the map constructed by SLAM as a basis, Roboy can plan its path on it. In general, path planning is divided into global and local planning. In a nutshell, this means that the global plan finds the ideal path on a static map. When Roboy later actually tries to drive this path it continously monitors moving objects (pedestrians, cars, etc.) and adapts the global plan if needed. This is called the local plan.
 
 The ROS navigation stack provides an all-in-one solution to solve both of these problems. However, the ROS global planner does not consider some restrictions (e.g. that the bike can not turn in place and therefore we can't plan a u-turn. This is why our code has a custom global planner but still uses the local planner from the ROS navigation stack.
 
@@ -137,9 +137,11 @@ The ROS navigation stack provides an all-in-one solution to solve both of these 
 
 ### Global planning
 
-Global planning finds the ideal path on a static map that was generated by the SLAM in the previous steps, i.e. this planning step does not consider dynamic obstacles such as pedestrians.
+_TODO: Insert GIF showing quadtree planning and refinement_
 
-However, the global planner of the [ROS navigation stack](http://wiki.ros.org/navigation) was not applicable for our case because it assumes that the bike can turn in place which is not possible. Instead the custom implementation [quadtree_planner](https://github.com/Roboy/autonomous_driving_v2/tree/devel_planning/quadtree_planner) was made that considers the fact that the bike has a minimum turning radius.
+Global planning finds the ideal path on a static map that was generated by SLAM in the previous steps, i.e. this planning step does not consider dynamic obstacles such as pedestrians.
+
+However, the global planner of the [ROS navigation stack](http://wiki.ros.org/navigation) was not applicable for our case because it assumes that the robot can turn in place (holonomic robot) which is not possible with our bike. Instead, the custom [implementation](https://github.com/Roboy/autonomous_driving_v2/tree/devel_planning/quadtree_planner) was made that considers the fact that the bike has a minimal turning radius.
 
 
 
@@ -147,11 +149,11 @@ However, the global planner of the [ROS navigation stack](http://wiki.ros.org/na
 
 <img align="left" src="https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/overview/local_planner_4_3.gif" width="250">
 
-Local planning allows obstacle avoidance (e.g. driving around pedestrians) by considering dynamic obstacles such that the global path is adapted to the local path.
+Local planning allows obstacle avoidance (e.g. driving around pedestrians) by considering dynamic obstacles by replacing the global path piece-wise with a collision-free local path.
 
-Here we use the local planner provided by the ROS navigation stack. It subscribes to the raw point cloud data provided by the lidar and plans a path around an obstacle in case it is picked up by the lidar.
+Here, we use the local planner provided by the ROS navigation stack. It subscribes to the raw point cloud data provided by the lidar and plans a path around an obstacle in case it is picked up by the lidar.
 
-For more information read the article about the [ROS navigation stack](http://wiki.ros.org/navigation) in general or the [base_local_planner](http://wiki.ros.org/base_local_planner?distro=melodic). 
+For more information, read the article about the [ROS navigation stack](http://wiki.ros.org/navigation), in general, or the [base_local_planner](http://wiki.ros.org/base_local_planner?distro=melodic). 
 
 
 
@@ -160,11 +162,11 @@ For more information read the article about the [ROS navigation stack](http://wi
 
 <img align="left" src="images/overview/docker.png" alt="Logo Docker" width="250">
 
-As we experienced a lot of problems building certain ROS nodes on different system we created four Docker containers that virtualize and reliably build the whole SW stack.
+As we experienced a lot of problems building certain ROS nodes on different systems, we created four Docker containers that virtualize and reliably build the whole SW stack.
 
-In doing this we do not add any new features to the project but we want to make the building process more convenient by removing time consuming dependency fixing. Also we configured the Docker containers in a way that ROS messages can be shared between the host and the Docker containers.
+In doing this, we do not add any new features to the project but we want to make the building process more convenient by removing time consuming dependency fixing. Also we configured the Docker containers in a way that ROS messages can be shared between the host and the Docker containers.
 
-If you are not familiar with Docker that [Docker docs](https://docs.docker.com/) are a great way to start. For instructions on how to get the Docker containers in our project running we created a separate README in the baser branch [folder](https://github.com/Roboy/autonomous_driving_v2/tree/master) of our repository.
+If you are not familiar with Docker these [Docker docs](https://docs.docker.com/) are a great way to start. For instructions on how to get the Docker containers in our project running, we created a separate README in the  [master branch](https://github.com/Roboy/autonomous_driving_v2/tree/master) of our repository.
 
 # The team 
 ToDo: Insert Picture!
