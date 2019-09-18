@@ -4,7 +4,7 @@
 
 The most important sensor for this project is the [Livox Mid-100 3D-Lidar](https://www.livoxtech.com/mid-40-and-mid-100). 
 
-The sensor captures 3D PointCloud information of the environment (returned as PointCloud2 ROS messages) which allows the detection of static and dynamic objects with a horizontal FOV of 98.4° and a vertical FOV of 38.4° with a maximum range of 130 m (@ 20% reflectivity of the objects). It is mounted in the front of the bike at around 1 m above ground level and records about 300,000 points/s. 
+The sensor captures 3D PointCloud information of the environment (returned as PointCloud2 ROS messages) which allows the detection of static and dynamic objects with a horizontal FOV of 98.4° and a vertical FOV of 38.4° with a maximum range of 130 m (@ 20% reflectivity of the objects). It is mounted in the front of the bike at around 1.5 m above ground level and records about 300,000 points/s. 
 
 <img align="left" src="images/Lidar_FOV.png" alt="Lidar FOV">
 
