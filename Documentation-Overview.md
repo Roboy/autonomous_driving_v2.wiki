@@ -25,7 +25,7 @@ All of this work was done from May 2019 until September 2019 by students at Tech
 # Our Vision
 As part of the Roboy project the team created a vision video at the beginning of the semester to outline the goal of the semester:
 
-[![Vision Video]](https://www.youtube.com/watch?v=XDNRpFA7X3A "Vision Video")
+[![Vision Video](https://img.youtube.com/vi/XDNRpFA7X3A/0.jpg)](https://www.youtube.com/watch?v=XDNRpFA7X3A)
 
 
 The vision of this project was simple: We want to enable Roboy to drive its ice-cream rickshaw autonomously around the campus Garching of TU Munich.
@@ -50,7 +50,7 @@ What could be done for Autonomous Driving 3.0 next semester:
 ## Roboy Finals Video
 At the end of the semester a final video was shot showing the features of the autonomously driving Roboy Bike:
 
-[Final Video](https://www.youtube.com/watch?v=2fRTRsJg-EY&list=PL5VpohfE5RnEzUAK9cNsspMwvD0zZquJI)
+[![Final Video](https://img.youtube.com/vi/https://www.youtube.com/watch?v=2fRTRsJg-EY/0.jpg)](https://www.youtube.com/watch?v=2fRTRsJg-EY)
 
 
 # Hardware and Sensor Overview
