@@ -151,7 +151,7 @@ However, the global planner of the [ROS navigation stack](http://wiki.ros.org/na
 
 Local planning allows obstacle avoidance (e.g. driving around pedestrians) by considering dynamic obstacles by replacing the global path piece-wise with a collision-free local path.
 
-Here, we use the local planner provided by the ROS navigation stack. It subscribes to the raw point cloud data provided by the lidar and plans a path around an obstacle in case it is picked up by the lidar.
+Here, we use the local planner provided by the ROS navigation stack. It subscribes to the raw point cloud data provided by the Lidar and plans a path around an obstacle in case it is picked up by the Lidar.
 
 For more information, read the article about the [ROS navigation stack](http://wiki.ros.org/navigation), in general, or the [base_local_planner](http://wiki.ros.org/base_local_planner?distro=melodic). 
 
