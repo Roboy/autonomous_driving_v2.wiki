@@ -58,9 +58,7 @@ At the end of the semester a final video was shot showing the features of the au
 In order to understand the core of our work, i.e. the software, one needs to first get an understanding of the hardware, sensors and what data they provide. This section should give all the necessary information for that.
 
 ## Lidar: Livox Mid-100
-
-ToDo:Insert correct image!
-<img align="left" src="https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/overview/sick_lidar.png" width="250">
+<img align="left" src="images/overview/Livox-Mid-100-LiDAR-Sensor.png" alt="Livox Mid-100" width="250">
 
 The most important sensor for this project is the [Livox Mid-100 3D-Lidar](https://www.livoxtech.com/mid-40-and-mid-100). 
 
@@ -73,7 +71,7 @@ Additionally, the ROS base local planner can take the point cloud data as its in
 
 
 ## IMU: SBG Ellipse2-A
-<img align="left" src="https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/overview/imu.png" width="250">
+<img align="left" src="images/overview/imu.png" alt="IMU" width="250">
 
 To augment our Lidar recordings, we are additionally using a SBG Ellipse2-A Inertia Measurement Unit. 
 
@@ -88,7 +86,7 @@ For more information about the IMU itself, see [SBG System's website](https://ww
 
 ## Steering angle sensor
 
-<img align="left" src="https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/overview/angle_sensor.jpg" width="250">
+<img align="left" src="images/overview/angle_sensor.jpg" alt="angle sensor" width="250">
 
 To measure the current steering angle a Hall-effect sensor is needed.
 
@@ -99,7 +97,7 @@ In order to achieve accurate steering by implementing a steering controller (see
 
 ## Myo-muscles for steering
 
-<img align="left" src="https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/overview/myo-muscle.png" width="250">
+<img align="left" src="images/overview/myo-muscle.png" alt="myo muscle unit" width="250">
 
 
 To keep it very simple, the consist out of a winch motor that can pull a string. This mimics the way human muscles contract and by using two muscles working in opposite directions (antagonist muscles, compare biceps and triceps) back-and-forth movement is possible.
@@ -118,7 +116,7 @@ For instructions on how to install and run the code, start with the README of ou
 
 ## Localization and Mapping: Lidar SLAM with Google cartographer
 
-<img align="left" src="https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/overview/cartographer.png" width="250">
+<img align="left" src="images/overview/cartographer.png" alt="Logo Google Cartographer" width="250">
 
 The first steps in our software is to create a map and localize the bike on that map by using the [SLAM](https://en.wikipedia.org/wiki/Simultaneous_localization_and_mapping) tool [Google Cartographer](https://github.com/googlecartographer/cartographer).
 
@@ -160,7 +158,7 @@ For more information read the article about the [ROS navigation stack](http://wi
 
 ## Dockerization
 
-<img align="left" src="https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/overview/docker.png" width="250">
+<img align="left" src="images/overview/docker.png" alt="Logo Docker" width="250">
 
 As we experienced a lot of problems building certain ROS nodes on different system we created four Docker containers that virtualize and reliably build the whole SW stack.
 

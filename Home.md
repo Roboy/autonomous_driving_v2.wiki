@@ -8,7 +8,7 @@ https://github.com/Roboy/autonomous_driving
 If you want to find out about the work that was done in this project without the need for a deep dive into the code, please feel free to read the [Project Overview](https://github.com/Roboy/autonomous_driving_v2/wiki/Documentation-Overview) article.
 
 # Architecture
-![Architecture](https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/architecture.png)
+![Architecture](images/architecture.png)
 
 Above, our resulting architecture is shown. We will give more details in the corresponding WIKI pages. For now, just work your way down the sidebar on the right. 
 
@@ -24,4 +24,4 @@ containing the catkin workspaces src folders to build the respective docker cont
 # What we accomplished
 See our [examples page](https://github.com/Roboy/autonomous_driving_v2/wiki/Examples) for Demo Day GIF. Click the Roboy-Logo below to watch our final video. 
 
-[![Roboy Logo](https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/roboy-logo.png)](https://www.youtube.com/watch?v=2fRTRsJg-EY&list=PL5VpohfE5RnEzUAK9cNsspMwvD0zZquJI)
+[![Roboy Logo](images/roboy-logo.png)](https://www.youtube.com/watch?v=2fRTRsJg-EY&list=PL5VpohfE5RnEzUAK9cNsspMwvD0zZquJI)

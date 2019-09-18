@@ -1,11 +1,11 @@
-# Sick Scan LMS 1XX
+# Lidar: Livox Mid-100
 
-<img align="right" src="https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/overview/sick_lidar.png" width="250">
+<img align="left" src="images/overview/Livox-Mid-100-LiDAR-Sensor.png" alt="Livox Mid-100" width="250">
 
-The most important sensor for this project is the [SICK Scan LMS](https://www.sick.com/de/en/detection-and-ranging-solutions/2d-lidar-sensors/lms1xx/lms111-10100/p/p109842) (LMS151-10100) 2-dimensional lidar. 
+The most important sensor for this project is the [Livox Mid-100 3D-Lidar](https://www.livoxtech.com/mid-40-and-mid-100). 
 
-The sensor gives us 2D laserscan information (LaserScan or PointCloud2 ROS messages) which allows us to detect moving or non-moving objects @ 25 Hz or 50 Hz in an 270° angle with a maximum range of 50 m. It is currently mounted in the front of the bike slightly above ground level. 
+The sensor captures 3D PointCloud information of the environment (returned as PointCloud2 ROS messages) which allows the detection of static and dynamic objects with a horizontal FOV of 98.4° and a vertical FOV of 38.4° with a maximum range of 130 m (@ 20% reflectivity of the objects). It is mounted in the front of the bike at around 1 m above ground level and records about 300,000 points/s. 
 
-We use it mainly for SLAM, i.e. the bike creates a 2D map of the environment where it is driving and it localises itself on that map (more info about that in section "Software"). Additionally, the ROS local planner can take the raw scanning data as an input for obstacle avoidance, i.e. deviating from the global path to navigate around an obstacle or pedestrian that is in the way. 
+We use this sensor mainly for SLAM, i.e. the bike creates a 3D map of the environment where it is driving and localizes itself on that map (more info about that in section "Software"). A 2D projection of the maps is used for planning.
+Additionally, the ROS base local planner can take the point cloud data as its input for obstacle avoidance, i.e. deviating from the global path to navigate around an obstacle or pedestrian that is in the way. 
 
-For more information about the Lidar itself, see  [SICK's webpage](https://www.sick.com/us/en/detection-and-ranging-solutions/2d-lidar-sensors/lms1xx/lms151-10100/p/p141840). Details about SLAM and other software applications can be found in the following section "Software".
