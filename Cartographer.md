@@ -4,11 +4,11 @@
 
 <img align="left" src="images/overview/cartographer.png" alt="Logo Google Cartographer" width="250">
 
-The first step in our software is to create a map and localize the bike on that map by using the [SLAM](https://en.wikipedia.org/wiki/Simultaneous_localization_and_mapping) system [Google Cartographer](https://github.com/googlecartographer/cartographer).
+The first step in our software is to create a map and localize the bike on that map using the [SLAM](https://en.wikipedia.org/wiki/Simultaneous_localization_and_mapping) system [Google Cartographer](https://github.com/googlecartographer/cartographer).
 
 To enable autonomous driving, Roboy needs to get an understanding of its surroundings, i.e. the static and dynamic objects around it. By constructing a 3D map out of the Lidar data, Roboy gets a representation of its static environment. This map can then be used to localize Roboy and other moving objects (pedestrians, cars) in this environment and plan the path to the desired destination accordingly. 
 
-We use the PointCloud2 data from the Lidar sensor and Imu data (linear acceleration and angular velocity) from the IMU to record data while we are driving around to build a map. Once the whole map of an area is built, Roboy can, at a later stage compare, the current PointCloud2 information to the previously built map to figure out at which position it currently is. The contemporaneous combination of building a map and localizing yourself on the map is called SLAM (Simultaneous Localization And Mapping).
+We record the PointCloud2 data from the Lidar sensor and Imu data (linear acceleration and angular velocity) from the IMU while driving around to build a map. Once the whole map of an area is built, Roboy can, at a later stage compare, the current PointCloud2 information to the previously built map to figure out at which position it currently is. The contemporaneous combination of building a map and localizing yourself on the map is called SLAM (Simultaneous Localization And Mapping).
 
 We use the [ROS implementation](https://github.com/googlecartographer/cartographer_ros) of Google Cartographer for that as it provides the necessary tools for combining Lidar and IMU data for 3D applications. For general information about the tool check out the [Cartographer ROS Read the Docs site](https://google-cartographer-ros.readthedocs.io/en/latest/).
 
