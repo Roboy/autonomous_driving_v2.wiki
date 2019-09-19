@@ -16,14 +16,14 @@ However, the global planner of the [ROS navigation stack](http://wiki.ros.org/na
 
 ### Quadtree Planner
 
-![Path Planning Overview](https://github.com/Roboy/autonomous_driving_v2/blob/wiki-material/wiki-material/PathPlanningOverview.png)
+![Path Planning Overview](images/PathPlanningOverview.png)
 
 
 The path planning process is divided into two sub-stages:
 
 #### 1) Fast calculation of shortest holonomic path by using quadtree cell decomposition
 The map is divided into rectangular quadtree cells. This means that each cell is subdivided further until it is either completely free or completely occupied or the minimum cell size is reached. Thus, the number of cells is significantly reduced compared to cells with a fixed cell size. Then, A* search is performed on these cells. You can find an example for Quadtree based A* search in the video below:
-https://www.youtube.com/watch?v=4zGU2xbNNN0
+[![Quadtree A*](https://img.youtube.com/vi/4zGU2xbNNN0/0.jpg)](https://www.youtube.com/watch?v=4zGU2xbNNN0)
 
 
 
