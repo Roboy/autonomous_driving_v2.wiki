@@ -13,7 +13,7 @@ Additionally, the launch file provides options/flags to record Lidar or IMU only
 ## II.2. Understand your hardware
 Two examples about hardware limitations:
 
-- The Lidar sensor cannot view around corners but only in straight lines. Also, it has a limited FOV and range (see [hardware lidar](https://github.com/Roboy/autonomous_driving/wiki/Hardware) section). Keep in mind to look at sites from different perspectives to not have "shadows", i.e. areas that the Lidar didn't reach and that are therefore not mapped.
+- The Lidar sensor cannot view around corners but only in straight lines. Also, it has a limited FOV and range (see [hardware lidar](https://github.com/Roboy/autonomous_driving_v2/wiki/Hardware%3A-Lidar) section). Keep in mind to look at sites from different perspectives to not have "shadows", i.e. areas that the Lidar didn't reach and that are therefore not mapped.
 - An IMU measures accelerations. If you give the bike a quick ride over very bumpy ground your recordings will have so much noise that it renders all IMU data unusable.
 
 Keeping those two examples in mind, try to estimate your expected sensor performance in your environment.
