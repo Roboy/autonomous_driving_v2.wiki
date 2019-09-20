@@ -1,7 +1,5 @@
 # III. Creating a map
 
-![SLAM.gif](https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/cartographer/SLAM.gif)
-
 ## III.1. Basic Cartographer Configuration
 First, you need to define the relations between your robot and your sensors in the according [.urdf file](https://github.com/Roboy/cartographer_ros/blob/roboy/cartographer_ros/urdf/roboy.urdf). Note that the IMU must not have an offset towards the base_link frame, which is the origin of your robot. 
 
