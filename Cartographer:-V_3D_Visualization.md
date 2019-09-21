@@ -10,3 +10,5 @@ Follow the instructions in the [point cloud viewer repository](https://github.co
 If you like to change the speed of movement and turning in the sdl viewer, in the `camera.rs`file (/point_cloud_viewer/sdl_viewer/src/) change in line 105 `movement_speed` and line 239 `turning speed`.
 
 As a result, you will see a 3D representation of your map as shown below.
+
+_TODO: Add GIF of 3D map_
