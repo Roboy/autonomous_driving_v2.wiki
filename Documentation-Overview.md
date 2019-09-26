@@ -131,7 +131,7 @@ We use the [ROS implementation](https://github.com/googlecartographer/cartograph
 
 With the map constructed by SLAM as a basis, Roboy can plan its path on it. In general, path planning is divided into global and local planning. In a nutshell, this means that the global plan finds the ideal path on a static map. When Roboy later actually tries to drive this path it continously monitors moving objects (pedestrians, cars, etc.) and adapts the global plan if needed. This is called the local plan.
 
-The ROS navigation stack provides an all-in-one solution to solve both of these problems. However, the ROS global planner does not consider some restrictions (e.g. that the bike can not turn in place and therefore we can't plan a u-turn. This is why our code has a custom global planner but still uses the local planner from the ROS navigation stack.
+The ROS navigation stack provides an all-in-one solution to solve both of these problems. However, the ROS global planner does not consider some restrictions (e.g. that the bike can not turn in place and therefore we can't plan a u-turn). This is why our code has a custom global planner but still uses the local planner from the ROS navigation stack.
 
 
 
@@ -169,6 +169,5 @@ In doing this, we do not add any new features to the project but we want to make
 If you are not familiar with Docker these [Docker docs](https://docs.docker.com/) are a great way to start. For instructions on how to get the Docker containers in our project running, we created a separate README in the  [master branch](https://github.com/Roboy/autonomous_driving_v2/tree/master) of our repository.
 
 # The team 
-ToDo: Insert Picture!
 
 [Lennart Haller](https://github.com/lennarthaller) (Tech Lead), [Julian Kunze](https://github.com/JulianKu), [Dominik Muhle](https://github.com/DominikMuhle), [Maximilian Kempa](https://github.com/MaxKempa)
