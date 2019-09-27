@@ -36,7 +36,8 @@ As a Roboyan you can find the description here:
 https://devanthro.atlassian.net/wiki/spaces/SS19/pages/531267585/HOW+TO+Path+Planning
 
 ## What it should look like
-<iframe width="560" height="315" src="https://www.youtube.com/embed/FnxZikNAppA" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+Click on the Roboy Logo for a video of the autonomously driving rickshaw.
+[![Roboy Logo](images/roboy-logo.png)](https://www.youtube.com/watch?v=2fRTRsJg-EY&list=PL5VpohfE5RnEzUAK9cNsspMwvD0zZquJI)
 
 
 ## Troubleshooting
