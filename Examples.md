@@ -37,7 +37,7 @@ https://devanthro.atlassian.net/wiki/spaces/SS19/pages/531267585/HOW+TO+Path+Pla
 
 ## What it should look like
 Click on the Roboy Logo for a video of the autonomously driving rickshaw.
-[![Roboy Logo](images/roboy-logo.png)](https://www.youtube.com/watch?v=2fRTRsJg-EY&list=PL5VpohfE5RnEzUAK9cNsspMwvD0zZquJI)
+[![Roboy Logo](images/roboy-logo.png)](https://youtu.be/FnxZikNAppA)
 
 
 ## Troubleshooting
