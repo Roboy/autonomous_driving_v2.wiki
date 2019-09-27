@@ -36,8 +36,7 @@ As a Roboyan you can find the description here:
 https://devanthro.atlassian.net/wiki/spaces/SS19/pages/531267585/HOW+TO+Path+Planning
 
 ## What it should look like
-(The GIFs might take some time to load.)
-ToDo: Enter GIFs
+<iframe width="560" height="315" src="https://www.youtube.com/embed/FnxZikNAppA" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 
 ## Troubleshooting
