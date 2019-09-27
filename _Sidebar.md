@@ -12,4 +12,5 @@
     * [IV: Localization](./Cartographer%3A-IV_Localization)
   * [Path Planning](./Path_Planning)
   * [Control](./Control)
+    * [Setting up Hardware](./Control%3A-Setting_up_hardware)
   * [Examples](./Examples)
