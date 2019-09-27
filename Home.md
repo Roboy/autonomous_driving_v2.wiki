@@ -22,6 +22,6 @@ Above, our resulting architecture is shown. We will give more details in the cor
 containing the catkin workspaces src folders to build the respective docker container.
 
 # What we accomplished
-See our [examples page](https://github.com/Roboy/autonomous_driving_v2/wiki/Examples) for Demo Day GIF. Click the Roboy-Logo below to watch our final video. 
+See our [examples page](https://github.com/Roboy/autonomous_driving_v2/wiki/Examples) for a video of the autonomously driving rickshaw. Click the Roboy-Logo below to watch our final video. 
 
 [![Roboy Logo](images/roboy-logo.png)](https://www.youtube.com/watch?v=2fRTRsJg-EY&list=PL5VpohfE5RnEzUAK9cNsspMwvD0zZquJI)
