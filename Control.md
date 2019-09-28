@@ -18,6 +18,7 @@ The driving ROS-node checks for some non-holonomic constrains in the velocity co
 In order for driving to work, the back motor needs to have power (plug in the battery) and the assistant controller must be turned on (on the right handle). The driving assistant controller as well as a potentiometer on the FPGA control the power of the motor. Keep the assistant controller on level 1 and turn the potentiometer, until the rickshaw reaches the desired velocity.
 
 ## Steering
+![Control dependencies](images/control/controller_dependencies.png)
 The steering ROS-nodes creates a PID-controller for each myo-muscle and calculates the desired displacement for it. As a first step the node configures the myo-muscle to use displacement mode, by calling a ROS-service on the FPGA. As an input, the controller takes in the velocity command and first of all turns it into a steering angle. This is dependent on the wheelbase of the rickshaw and done by the target_angle_listener. As a comparison the angle_sensor_listener gets the current steering angle of the rickshaw. This is provided by the angle_converter ROS-node, which processes the raw angle data. The then calculated command is send to the FPGA via ROS-topic.
 In order for the driving to work you must make sure the electronics are connected in the right way. The myo-muscles must have power (blue led) and have a working SPI-connection to the FPGA (orange led).
 
