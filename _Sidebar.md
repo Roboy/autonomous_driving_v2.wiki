@@ -13,4 +13,5 @@
   * [Path Planning](./Path_Planning)
   * [Control](./Control)
     * [Setting up Hardware](./Control%3A-Setting_up_hardware)
+    * [Configuartion Files](./Control%3A-Configuration)
   * [Examples](./Examples)
