@@ -47,3 +47,15 @@ Local planning allows obstacle avoidance (e.g. driving around pedestrians) by co
 Here we use the local planner provided by the ROS navigation stack. It subscribes to the raw point cloud data provided by the lidar and plans a path around an obstacle in case it is picked up by the lidar.
 
 For more information read the article about the [ROS navigation stack](http://wiki.ros.org/navigation) in general or the [base_local_planner](http://wiki.ros.org/base_local_planner?distro=melodic). 
+
+
+## Source Code Documentation
+You can find source code documentation directly in the source files as inline comments and additional documentation here:
+
+- Doxygen:
+https://github.com/Roboy/autonomous_driving_v2/tree/devel_planning/quadtree_planner/docs/doxygen/html
+Open the folder locally on your machine and open the index.html file in a browser!
+
+- Sphinx:
+https://github.com/Roboy/autonomous_driving_v2/tree/devel_planning/quadtree_planner/docs/sphinx
+Open the folder locally on your machine and open the index.html file in a browser!
